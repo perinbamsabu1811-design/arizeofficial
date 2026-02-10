@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="titlelogo.png">
+    <title>About | ARIZE Engineering Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #3b82f6;
+            --bg-dark: #030303;
+        }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: #ffffff; 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+                   @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+      }
+      @keyframes pulseDrift {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotate(0deg);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translateY(-25px) scale(1.1) rotate(8deg);
+          opacity: 0.5;
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes border-trace {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+      .pulse-drift-slow {
+        animation: pulseDrift 15s ease-in-out infinite;
+      }
+      .pulse-drift-medium {
+        animation: pulseDrift 10s ease-in-out infinite;
+      }
+      .pulse-drift-fast {
+        animation: pulseDrift 7s ease-in-out infinite;
+      }
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+        /* Animated Gradient Background for Hero/Sections */
+        .bg-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Neon Text Effect */
+        .text-neon {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Hexagon Step Animation */
+        .step-hex {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .step-hex:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+<div
+      class="w-full bg-slate-900/80 border-b border-white/5 py-3 overflow-hidden z-[60] relative"
+    >
+      <div
+        class="animate-marquee whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400/90 items-center"
+      >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 24/7 Priority Support</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 48–72hr Fast Delivery</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> Hand-Coded Performance</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> SEO Optimized
+          Architecture</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> WhatsApp First Response</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> High Conversion Design</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 24/7 Priority Support</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 48–72hr Fast Delivery</span
+        >
+      </div>
+    </div>
+    <nav class=" w-full z-50 glass border-b border-white/5">
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center group">
+          <img
+            src="arizelogo.png"
+            alt="ARIZE Logo"
+            class="h-10 w-auto object-contain logo-glow"
+          />
+          <div
+            class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/5 border border-emerald-500/10"
+          >
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+              ></span>
+            </span>
+            <span
+              class="text-[9px] font-black uppercase tracking-widest text-emerald-500"
+              >online</span
+            >
+          </div>
+        </a>
+        <a
+          href="index.html"
+          class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-all flex items-center gap-2"
+        >
+          <span>←</span> Back to Home
+        </a>
+      </div>
+    </nav>
+<section class="relative py-24 px-6 max-w-7xl mx-auto overflow-hidden">
+    <div class="bg-glow top-0 -left-20"></div>
+    
+    <div class="text-center mb-20" data-aos="fade-up">
+        <h2 class="text-5xl font-extrabold mb-4 tracking-tight">Why Choose <span class="text-blue-500 text-neon">ARIZE</span></h2>
+        <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full"></div>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-14 h-14 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-8">
+                <i class="fas fa-layer-group text-blue-500 text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Engineering-First</h3>
+            <p class="text-gray-400 leading-relaxed">We don't build sites; we architect robust digital systems with clean, redundant logic.</p>
+        </div>
+
+        <div class="glass-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-14 h-14 bg-purple-600/20 rounded-2xl flex items-center justify-center mb-8">
+                <i class="fas fa-fingerprint text-purple-500 text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Pure Customization</h3>
+            <p class="text-gray-400 leading-relaxed">Say goodbye to bulky templates. Our code is written from line one to match your workflow.</p>
+        </div>
+
+        <div class="glass-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+            <div class="w-14 h-14 bg-green-600/20 rounded-2xl flex items-center justify-center mb-8">
+                <i class="fas fa-user-shield text-green-500 text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Direct Contact</h3>
+            <p class="text-gray-400 leading-relaxed">Skip the middleman. You get a direct line to the engineers building your future.</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-zinc-950 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right">
+            <h2 class="text-4xl font-bold mb-8 italic">The Discipline of ARIZE</h2>
+            <div class="space-y-6">
+                <div class="group flex items-start gap-5 p-4 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-blue-500 mt-1"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl group-hover:text-blue-400 transition-colors">Daily Pulse-Checks</h4>
+                        <p class="text-gray-500">We push code daily. You see the progress in real-time on a staging server.</p>
+                    </div>
+                </div>
+                <div class="group flex items-start gap-5 p-4 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-blue-500 mt-1"><i class="fas fa-microscope"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl group-hover:text-blue-400 transition-colors">Zero-Bug Philosophy</h4>
+                        <p class="text-gray-500">Every module undergoes automated unit testing before reaching your hands.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="relative" data-aos="zoom-in">
+            <div class="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full"></div>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" 
+                 class="rounded-3xl border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl" 
+                 alt="Code Interface">
+        </div>
+    </div>
+</section>
+
+<section class="py-24 px-6">
+    <h2 class="text-center text-3xl font-bold mb-20" data-aos="fade-up">Our Workflow</h2>
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-12">
+        <div class="text-center w-32" data-aos="fade-up" data-aos-delay="100">
+            <div class="step-hex w-24 h-24 bg-zinc-900 border border-blue-500/30 flex items-center justify-center mx-auto mb-6 hexagon-bg rotate-12">
+                <span class="rotate-[-12deg] text-2xl font-bold text-blue-500">01</span>
+            </div>
+            <p class="text-sm font-semibold uppercase tracking-tighter">Blueprint</p>
+        </div>
+        <div class="hidden md:flex items-center text-zinc-800"><i class="fas fa-chevron-right"></i></div>
+        
+        <div class="text-center w-32" data-aos="fade-up" data-aos-delay="200">
+            <div class="step-hex w-24 h-24 bg-zinc-900 border border-blue-500/30 flex items-center justify-center mx-auto mb-6 hexagon-bg rotate-12">
+                <span class="rotate-[-12deg] text-2xl font-bold text-blue-500">02</span>
+            </div>
+            <p class="text-sm font-semibold uppercase tracking-tighter">Prototype</p>
+        </div>
+        <div class="hidden md:flex items-center text-zinc-800"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="text-center w-32" data-aos="fade-up" data-aos-delay="300">
+            <div class="step-hex w-24 h-24 bg-blue-600 flex items-center justify-center mx-auto mb-6 hexagon-bg rotate-12 shadow-[0_0_30px_rgba(59,130,246,0.4)]">
+                <span class="rotate-[-12deg] text-2xl font-bold text-white">03</span>
+            </div>
+            <p class="text-sm font-semibold uppercase tracking-tighter">Develop</p>
+        </div>
+        <div class="hidden md:flex items-center text-zinc-800"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="text-center w-32" data-aos="fade-up" data-aos-delay="400">
+            <div class="step-hex w-24 h-24 bg-zinc-900 border border-blue-500/30 flex items-center justify-center mx-auto mb-6 hexagon-bg rotate-12">
+                <span class="rotate-[-12deg] text-2xl font-bold text-blue-500">04</span>
+            </div>
+            <p class="text-sm font-semibold uppercase tracking-tighter">Launch</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 px-6 bg-gradient-to-b from-transparent to-blue-900/10">
+    <div class="max-w-4xl mx-auto glass-card p-12 rounded-[3rem] relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-600/20 blur-3xl"></div>
+        
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4">Let's Build Something Great</h2>
+            <p class="text-gray-400">Response time: Usually under 6 hours.</p>
+        </div>
+
+        <form class="space-y-8">
+            <div class="relative group">
+                <input type="text" class="w-full bg-transparent border-b-2 border-zinc-800 p-4 focus:outline-none focus:border-blue-500 transition-all text-xl peer" placeholder=" ">
+                <label class="absolute left-4 top-4 text-gray-600 pointer-events-none peer-focus:-top-4 peer-focus:text-sm peer-focus:text-blue-500 transition-all">Your Name</label>
+            </div>
+            <div class="relative group">
+                <input type="email" class="w-full bg-transparent border-b-2 border-zinc-800 p-4 focus:outline-none focus:border-blue-500 transition-all text-xl peer" placeholder=" ">
+                <label class="absolute left-4 top-4 text-gray-600 pointer-events-none peer-focus:-top-4 peer-focus:text-sm peer-focus:text-blue-500 transition-all">Email Address</label>
+            </div>
+            <button class="group relative w-full overflow-hidden rounded-2xl bg-blue-600 py-6 font-bold text-xl transition-all hover:bg-blue-500 active:scale-95">
+                <span class="relative z-10">Send Inquiry</span>
+                <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-full transition-transform duration-1000"></div>
+            </button>
+        </form>
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true,
+        easing: 'ease-out-quad'
+    });
+</script>
+
+</body>
+</html>

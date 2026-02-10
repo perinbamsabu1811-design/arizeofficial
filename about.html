@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="titlelogo.png">
+    <title>About | ARIZE Engineering Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #020617;
+        --accent: #6366f1;
+      }
+      body {
+        background: var(--bg);
+        color: #94a3b8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .blueprint-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(99, 102, 241, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(99, 102, 241, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .founder-orbit {
+        position: relative;
+        width: min(90vw, 500px);
+        height: min(90vw, 500px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .orbit-ring {
+        position: absolute;
+        inset: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(99, 102, 241, 0.1);
+        animation: pulse-ring 6s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.95) rotate(0deg);
+          opacity: 0.1;
+        }
+        50% {
+          transform: scale(1.05) rotate(180deg);
+          opacity: 0.2;
+        }
+        100% {
+          transform: scale(0.95) rotate(360deg);
+          opacity: 0.1;
+        }
+      }
+
+      .orbit-glow {
+        position: absolute;
+        inset: -40px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        filter: blur(60px);
+        opacity: 0.1;
+        transition: all 0.8s ease;
+      }
+
+      .founder-img-circle {
+        width: 360px;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 50%;
+        filter: grayscale(100%) contrast(1.1);
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        z-index: 10;
+        cursor: pointer;
+        will-change: transform;
+      }
+
+      .founder-orbit:hover .founder-img-circle {
+        filter: grayscale(0%) contrast(1);
+        border-color: var(--accent);
+        transform: scale(1.02);
+      }
+      .founder-orbit:hover .orbit-glow {
+        opacity: 0.3;
+        transform: scale(1.1);
+      }
+
+      .tech-hive {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .tech-node {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        background: rgba(2, 6, 23, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        cursor: pointer;
+        pointer-events: auto;
+        will-change: transform;
+      }
+      .tech-node img {
+        width: 22px;
+        height: 22px;
+        filter: grayscale(100%) brightness(1.5);
+        transition: 0.4s ease;
+      }
+
+      .tech-hive:has(.tech-node:hover) .tech-node:not(:hover) {
+        filter: grayscale(100%) blur(2px);
+        opacity: 0.3;
+        transform: scale(0.8) !important;
+      }
+
+      .global-active .tech-node img {
+        filter: grayscale(0%) brightness(1) !important;
+      }
+      .global-active .tech-node {
+        border-color: var(--accent);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+      }
+
+      .tech-node:hover {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        transform: scale(1.25) !important;
+        z-index: 50;
+      }
+      .tech-node:hover img {
+        filter: grayscale(0%) brightness(1);
+      }
+
+      .node-1 {
+        top: 6%;
+        left: 50%;
+        margin-left: -23px;
+        animation: float 7s ease-in-out infinite;
+      }
+      .node-2 {
+        top: 30%;
+        right: 8%;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+      .node-3 {
+        bottom: 30%;
+        right: 8%;
+        animation: float 9s ease-in-out infinite 1s;
+      }
+      .node-4 {
+        bottom: 6%;
+        left: 50%;
+        margin-left: -23px;
+        animation: float 7s ease-in-out infinite 0.5s;
+      }
+      .node-5 {
+        bottom: 30%;
+        left: 8%;
+        animation: float 8s ease-in-out infinite 1.5s;
+      }
+      .node-6 {
+        top: 30%;
+        left: 8%;
+        animation: float 9s ease-in-out infinite reverse 0.2s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(8px, -12px);
+        }
+      }
+
+      .verified-badge {
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        transform-origin: center;
+      }
+      .verified-badge.active {
+        background-color: var(--accent);
+        color: white;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+        transform: translateX(-50%) scale(1.1);
+      }
+
+      .tech-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        filter: grayscale(100%);
+        opacity: 0.5;
+      }
+      .led-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+        filter: saturate(0) brightness(0.5);
+        transition: all 0.4s ease;
+      }
+
+      .tech-card.is-active,
+      .tech-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(99, 102, 241, 0.5);
+        transform: translateY(-4px) scale(1.05);
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+      .tech-card.is-active .led-dot,
+      .tech-card:hover .led-dot {
+        filter: saturate(1) brightness(1.2);
+        animation: led-pulse 1.5s infinite;
+      }
+
+      @keyframes led-pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      html,
+      body {
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        cursor: default;
+      }
+
+      a,
+      button,
+      .tech-node,
+      .tech-card,
+      .founder-img-circle {
+        cursor: pointer;
+      }
+
+  .glow-border-wrapper {
+    position: relative;
+    padding: 2px;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .glow-border-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 300deg,
+      var(--accent) 340deg,
+      var(--accent) 360deg
+    );
+    animation: rotate-beam 3s linear infinite;
+    z-index: -1;
+  }
+
+  .table-content {
+    position: relative;
+    background: #020617;
+    border-radius: 10px;
+    z-index: 2;
+  }
+
+  @keyframes rotate-beam {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .symbol-check { color: #10b981; margin-right: 8px; font-weight: bold; }
+  .symbol-cross { color: #ef4444; margin-right: 8px; font-weight: bold; opacity: 0.6; }
+  .compact-td { padding: 14px 20px !important; }
+
+      .engineering-container {
+        position: relative;
+        background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+      }
+
+      .scanline {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 2px;
+        background: linear-gradient(to right, transparent, var(--accent), transparent);
+        opacity: 0.2;
+        animation: scan 4s linear infinite;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      @keyframes scan {
+        0% { top: 0%; }
+        100% { top: 100%; }
+      }
+
+      .cyber-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 2.5rem 1.5rem;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+      }
+
+      .cyber-card::before, .cyber-card::after {
+        content: "";
+        position: absolute;
+        width: 10px; height: 10px;
+        border-color: rgba(99, 102, 241, 0.3);
+        border-style: solid;
+        transition: 0.3s;
+      }
+      .cyber-card::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+      .cyber-card::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+      .cyber-card:hover {
+        background: rgba(99, 102, 241, 0.04);
+        border-color: rgba(99, 102, 241, 0.4);
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .cyber-card:hover::before, .cyber-card:hover::after {
+        width: 100%; height: 100%;
+        border-color: var(--accent);
+      }
+
+      .data-stream {
+        position: absolute;
+        right: 10px; top: 0;
+        height: 100%; width: 1px;
+        background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        animation: stream 3s linear infinite;
+      }
+
+      @keyframes stream {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+
+      .glitch-text:hover {
+        animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+      }
+
+      @keyframes glitch {
+        0% { transform: translate(0); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(-2px, -2px); }
+        60% { transform: translate(2px, 2px); }
+        80% { transform: translate(2px, -2px); }
+        100% { transform: translate(0); }
+      }
+
+      .mission-blueprint {
+        position: relative;
+        background-color: #020617;
+        background-image: radial-gradient(circle at 2px 2px, rgba(99, 102, 241, 0.05) 1px, transparent 0);
+        background-size: 32px 32px;
+      }
+
+      .parallax-blur {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+        animation: float-slow 10s infinite alternate;
+      }
+
+      @keyframes float-slow {
+        from { transform: translate(-10%, -10%); }
+        to { transform: translate(10%, 10%); }
+      }
+
+      .mission-card {
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(5px);
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .mission-card:hover {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: var(--accent);
+        transform: scale(1.02);
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.1);
+      }
+
+      .path-glow {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        background-size: 1px 200px;
+        background-repeat: no-repeat;
+        animation: path-move 3s linear infinite;
+      }
+
+      @keyframes path-move {
+        0% { background-position: 0% -200px; }
+        100% { background-position: 0% 100%; }
+      }
+
+      .mission-number {
+        -webkit-text-stroke: 1px rgba(99, 102, 241, 0.3);
+        color: transparent;
+        font-size: 4rem;
+        line-height: 1;
+        transition: 0.4s;
+      }
+
+      .mission-card:hover .mission-number {
+        -webkit-text-stroke: 1px var(--accent);
+        filter: drop-shadow(0 0 10px var(--accent));
+      }
+
+      .horizon-wrapper {
+        perspective: 1000px;
+        background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.02));
+      }
+
+      .perspective-grid {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%) rotateX(60deg);
+        width: 200%;
+        height: 100%;
+        background-image: 
+          linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: linear-gradient(to top, black, transparent);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .vision-float-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        padding: 3rem;
+        border-radius: 40px;
+        position: relative;
+        z-index: 10;
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .vision-float-card:hover {
+        transform: translateY(-10px) rotateX(-2deg);
+        border-color: var(--accent);
+        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
+      }
+
+      .focus-chip {
+        position: relative;
+        padding: 8px 16px;
+        background: rgba(99, 102, 241, 0.05);
+        border: 1px solid rgba(99, 102, 241, 0.1);
+        border-radius: 12px;
+        font-size: 11px;
+        color: #818cf8;
+        overflow: hidden;
+        transition: 0.4s;
+      }
+
+      .focus-chip::before {
+        content: "";
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: 0.5s;
+      }
+
+      .focus-chip:hover {
+        background: var(--accent);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .focus-chip:hover::before {
+        left: 100%;
+      }
+
+      .vision-pulse {
+        width: 12px; height: 12px;
+        background: var(--accent);
+        border-radius: 50%;
+        position: relative;
+      }
+      .vision-pulse::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        animation: vision-ring 2s infinite;
+      }
+
+      @keyframes vision-ring {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(3); opacity: 0; }
+      }
+      .ledger-container {
+        position: relative;
+        background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.02));
+      }
+
+      .step-bar {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 99px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .step-progress {
+        position: absolute;
+        top: 0; left: 0; height: 100%;
+        background: linear-gradient(90deg, var(--accent), #10b981);
+        width: 0%;
+        transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active .step-progress {
+        width: 100%;
+      }
+
+      .ledger-card {
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: 0.4s;
+      }
+
+      .ledger-card:hover {
+        border-color: rgba(16, 185, 129, 0.3);
+        background: rgba(16, 185, 129, 0.02);
+      }
+
+      .trust-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-sector {
+        position: relative;
+        background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 80%);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .cta-button {
+        position: relative;
+        padding: 20px 48px;
+        background: var(--accent);
+        color: white;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border-radius: 12px;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        overflow: hidden;
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.5);
+        background: #4f46e5;
+      }
+
+      .cta-button::after {
+        content: "";
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: rotate(45deg);
+        transition: 0.6s;
+      }
+
+      .cta-button:hover::after {
+        left: 100%;
+      }
+
+      .response-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        padding: 6px 16px;
+        border-radius: 99px;
+        color: #34d399;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 2rem;
+      }
+
+      .circuit-line {
+        position: absolute;
+        background: var(--accent);
+        opacity: 0.2;
+      }
+      .line-h { height: 1px; width: 100px; }
+      .line-v { width: 1px; height: 100px; }
+
+.input-field {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 1.25rem;
+  border-radius: 12px;
+  width: 100%;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.input-field option {
+  background-color: #0f172a;
+  color: white;
+  padding: 10px;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.08);
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.2);
+}
+
+.scope-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.scope-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.scope-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.scope-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.scope-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.group:focus-within .form-label {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+.form-label {
+  transition: all 0.3s ease;
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+      .footer-link {
+        font-size: 13px;
+        color: #94a3b8;
+        transition: 0.3s;
+      }
+      .footer-link:hover {
+        color: var(--accent);
+        padding-left: 4px;
+      }
+
+           @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+      }
+      @keyframes pulseDrift {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotate(0deg);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translateY(-25px) scale(1.1) rotate(8deg);
+          opacity: 0.5;
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes border-trace {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+      .pulse-drift-slow {
+        animation: pulseDrift 15s ease-in-out infinite;
+      }
+      .pulse-drift-medium {
+        animation: pulseDrift 10s ease-in-out infinite;
+      }
+      .pulse-drift-fast {
+        animation: pulseDrift 7s ease-in-out infinite;
+      }
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+    </style>
+  </head>
+  <body class="blueprint-grid">
+    <div
+      class="w-full bg-slate-900/80 border-b border-white/5 py-3 overflow-hidden z-[60] relative"
+    >
+      <div
+        class="animate-marquee whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400/90 items-center"
+      >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 24/7 Priority Support</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 48–72hr Fast Delivery</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> Hand-Coded Performance</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> SEO Optimized
+          Architecture</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> WhatsApp First Response</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> High Conversion Design</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 24/7 Priority Support</span
+        >
+        <span class="mx-12 flex items-center gap-2"
+          ><span class="text-emerald-500">✓</span> 48–72hr Fast Delivery</span
+        >
+      </div>
+    </div>
+    <nav class=" w-full z-50 glass border-b border-white/5">
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center group">
+          <img
+            src="arizelogo.png"
+            alt="ARIZE Logo"
+            class="h-10 w-auto object-contain logo-glow"
+          />
+          <div
+            class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/5 border border-emerald-500/10"
+          >
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+              ></span>
+            </span>
+            <span
+              class="text-[9px] font-black uppercase tracking-widest text-emerald-500"
+              >online</span
+            >
+          </div>
+        </a>
+        <a
+          href="index.html"
+          class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-all flex items-center gap-2"
+        >
+          <span>←</span> Back to Home
+        </a>
+      </div>
+    </nav>
+
+    <main class="min-h-screen flex items-center">
+      <section class="w-full py-32 px-8 relative overflow-hidden">
+        <div
+          class="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-16 md:gap-24"
+        >
+          <div class="reveal flex justify-center active">
+            <div class="founder-orbit" id="kinetic-container">
+              <div class="orbit-glow"></div>
+              <div class="orbit-ring"></div>
+
+              <div class="tech-hive" id="tech-hive">
+                <div class="tech-node node-1" data-tech="react">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                    alt="React"
+                  />
+                </div>
+                <div class="tech-node node-2" data-tech="node">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                    alt="Node"
+                  />
+                </div>
+                <div class="tech-node node-3" data-tech="js">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                    alt="JS"
+                  />
+                </div>
+                <div class="tech-node node-4" data-tech="mongodb">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+                    alt="DB"
+                  />
+                </div>
+                <div class="tech-node node-5" data-tech="java">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                    alt="Java"
+                  />
+                </div>
+                <div class="tech-node node-6" data-tech="kotlin">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg"
+                    alt="Kotlin"
+                  />
+                </div>
+              </div>
+
+              <img
+                src="sabupic.png"
+                alt="Sabarishwari J. L."
+                class="founder-img-circle"
+                id="founder-photo"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+
+              <div
+                id="verified-badge"
+                class="verified-badge absolute -bottom-8 left-1/2 -translate-x-1/2 bg-white text-black text-[9px] mono font-bold px-4 py-1.5 rounded-full z-20 tracking-widest shadow-2xl"
+              >
+                CEO_OF_ARIZE
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal relative active" style="transition-delay: 200ms">
+            <h2
+              class="mono text-indigo-500 text-[10px] tracking-[0.5em] mb-4 uppercase"
+            >
+              //ARIZE
+            </h2>
+            <h3 class="text-5xl font-extrabold text-white tracking-tight mb-2">
+              Sabarishwari J. L.
+            </h3>
+            <p class="mono text-slate-500 mb-2 flex items-center gap-3">
+              <span class="w-10 h-[1px] bg-indigo-500"></span>
+              Founder & Chief Executive Officer of ARIZE
+            </p>
+            <div class="mono text-slate-500 text-[10px] mb-8">ARIZE Engineering Unit · Distributed Systems Team</div>
+
+            <div class="max-w-xl space-y-5">
+              <p class="text-[15px] text-slate-300 leading-relaxed">
+                Sabarishwari J. L. operates as a systems-first engineering founder, leading architecture decisions, execution standards, and operational discipline across the ARIZE lab environment.
+              </p>
+              <p class="text-[15px] text-slate-300 leading-relaxed">
+                She designs and deploys production-grade digital infrastructure, including secure application stacks, data pipelines, and modular platforms engineered for long-term maintainability.
+              </p>
+              <p class="text-[15px] text-slate-300 leading-relaxed">
+                Clients gain measurable outcomes through optimized performance, high-availability environments, and scalable system foundations that withstand growth and traffic volatility.
+              </p>
+              <p class="text-[15px] text-slate-400 italic leading-relaxed">
+                Trust is established through strict execution cadence, engineering-led decision making, and a culture that prioritizes reliability, verification, and accountable system deployment.
+              </p>
+            </div>
+
+            <div class="mt-10">
+              <h4
+                class="mono text-[10px] text-slate-500 tracking-[0.3em] mb-4 uppercase"
+              >
+                System_Stack
+              </h4>
+              <div class="flex flex-wrap gap-3">
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="react"
+                >
+                  <span
+                    class="led-dot bg-blue-500 shadow-[0_0_8px_#3b82f6]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">React</span>
+                </div>
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="node"
+                >
+                  <span
+                    class="led-dot bg-green-500 shadow-[0_0_8px_#22c55e]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">Node.js</span>
+                </div>
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="java"
+                >
+                  <span
+                    class="led-dot bg-orange-500 shadow-[0_0_8px_#f97316]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">Java</span>
+                </div>
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="js"
+                >
+                  <span
+                    class="led-dot bg-yellow-400 shadow-[0_0_8px_#facc15]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">JavaScript</span>
+                </div>
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="mongodb"
+                >
+                  <span
+                    class="led-dot bg-emerald-700 shadow-[0_0_8px_#047857]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">MongoDB</span>
+                </div>
+                <div
+                  class="tech-card px-3 py-2 rounded-lg flex items-center"
+                  data-tech="kotlin"
+                >
+                  <span
+                    class="led-dot bg-purple-500 shadow-[0_0_8px_#a855f7]"
+                  ></span>
+                  <span class="mono text-[11px] text-white">Kotlin</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10">
+              <span class="text-3xl font-black text-white/90 tracking-tighter"
+                >— Sabarishwari J. L.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section class="w-full py-20 px-8 relative">
+      <div class="max-w-4xl mx-auto"> <div class="reveal text-center mb-10">
+          <h2 class="mono text-indigo-500 text-[9px] tracking-[0.4em] mb-2 uppercase">// LAB_VS_AGENCY</h2>
+          <h3 class="text-3xl font-bold text-white">The Technical Advantage</h3>
+        </div>
+
+        <div class="reveal glow-border-wrapper">
+          <div class="table-content overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5">
+                  <th class="compact-td mono text-[10px] uppercase tracking-widest text-slate-400">Parameter</th>
+                  <th class="compact-td mono text-[10px] uppercase tracking-widest text-slate-400 border-l border-white/5">Other Agencies</th>
+                  <th class="compact-td mono text-[10px] uppercase tracking-widest text-indigo-400 border-l border-white/5 bg-indigo-500/10">ARIZE Lab</th>
+                </tr>
+              </thead>
+              <tbody class="text-[13px]">
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Tech Core</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>Generic Templates
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>Custom Architecture
+                  </td>
+                </tr>
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Performance</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>Bloated Plugins
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>Clean-Code Optimization
+                  </td>
+                </tr>
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Security</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>Basic Shared SSL
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>Hardened Infrastructure
+                  </td>
+                </tr>
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Access</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>Account Managers
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>Direct Founder Access
+                  </td>
+                </tr>
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Ownership</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>Vendor Lock-in
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>100% IP/Code Rights
+                  </td>
+                </tr>
+                <tr class="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="compact-td text-slate-300 font-medium">Engineering Continuity</td>
+                  <td class="compact-td text-slate-500 border-l border-white/5">
+                    <span class="symbol-cross">✕</span>System Deployment
+                  </td>
+                  <td class="compact-td text-indigo-200 border-l border-white/5 bg-indigo-500/5">
+                    <span class="symbol-check">✓</span>Fractional CTO Partnership
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full py-24 px-8 relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-12">
+          <h2 class="mono text-indigo-500 text-[9px] tracking-[0.4em] mb-2 uppercase">// SYSTEM_OUTCOMES</h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-white">Proven Engineering Impact</h3>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass p-6 rounded-xl">
+            <div class="mono text-[10px] text-slate-500 mb-2">PERFORMANCE</div>
+            <div class="text-white font-bold mb-2">Performance Optimization</div>
+            <div class="text-xs text-slate-400">Up to 65% faster load time through code-path reduction and asset strategy.</div>
+          </div>
+          <div class="glass p-6 rounded-xl">
+            <div class="mono text-[10px] text-slate-500 mb-2">RELIABILITY</div>
+            <div class="text-white font-bold mb-2">Infrastructure Reliability</div>
+            <div class="text-xs text-slate-400">99.9% uptime architecture with monitored failover and redundancy layers.</div>
+          </div>
+          <div class="glass p-6 rounded-xl">
+            <div class="mono text-[10px] text-slate-500 mb-2">SECURITY</div>
+            <div class="text-white font-bold mb-2">Security Hardening</div>
+            <div class="text-xs text-slate-400">Layered authentication and encrypted pipelines across system boundaries.</div>
+          </div>
+          <div class="glass p-6 rounded-xl">
+            <div class="mono text-[10px] text-slate-500 mb-2">SCALABILITY</div>
+            <div class="text-white font-bold mb-2">Scalable Architecture</div>
+            <div class="text-xs text-slate-400">Modular, cloud-ready foundations designed for rapid horizontal expansion.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Rest of document unchanged except CTA text updates -->
+    <section class="w-full py-32 px-8 border-t border-white/5 engineering-container overflow-hidden">
+      <div class="scanline"></div>
+      
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-20 relative">
+          <div class="absolute -left-4 top-0 w-1 h-full bg-indigo-500 animate-pulse"></div>
+          <h2 class="mono text-indigo-500 text-[10px] tracking-[0.6em] mb-4 uppercase pl-4">
+            // EXECUTION_ENGINE
+          </h2>
+          <h3 class="text-5xl font-black text-white mb-6 glitch-text inline-block">
+            The Lab Workflow
+          </h3>
+          <p class="text-slate-400 max-w-2xl leading-relaxed text-sm">
+            Our engineers don't follow schedules; they follow <span class="text-white border-b border-indigo-500/50">logic gates</span>. Below is the recursive loop that ensures every ARIZE system is systemically sound.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-1"> <div class="reveal cyber-card">
+            <div class="data-stream"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+              <span class="w-2 h-2 bg-indigo-500 rounded-full animate-ping"></span> 0x01_ARCHITECTURE
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">System Blueprinting</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              Mapping data flow and dependency trees before the first commit. We build the skeleton to support the future muscle.
+            </p>
+          </div>
+
+          <div class="reveal cyber-card" style="transition-delay: 100ms">
+            <div class="data-stream" style="animation-delay: 1s"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+               <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> 0x02_ITERATION
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">Recursive Build Loops</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              Daily build-test-improve cycles. Code is pushed, broken, fixed, and hardened in a continuous 24-hour feedback stream.
+            </p>
+          </div>
+
+          <div class="reveal cyber-card" style="transition-delay: 200ms">
+            <div class="data-stream" style="animation-delay: 2s"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+               <span class="w-2 h-2 bg-indigo-500 rounded-full animate-ping"></span> 0x03_RESEARCH
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">R&D Deep Dives</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              15% of every sprint is dedicated to researching emerging security protocols and edge-case optimizations.
+            </p>
+          </div>
+
+          <div class="reveal cyber-card" style="transition-delay: 300ms">
+            <div class="data-stream" style="animation-delay: 0.5s"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+               <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> 0x04_CULTURE
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">Nocturnal Problem Solving</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              Critical logic puzzles are solved in "Deep Work" sessions where distractions are zero and focus is absolute.
+            </p>
+          </div>
+
+          <div class="reveal cyber-card" style="transition-delay: 400ms">
+            <div class="data-stream" style="animation-delay: 1.5s"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+               <span class="w-2 h-2 bg-indigo-500 rounded-full animate-ping"></span> 0x05_INTEGRITY
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">Stress-Testing & QA</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              Every feature is pushed to its breaking point. We simulate high-concurrency and latency to ensure real-world reliability.
+            </p>
+          </div>
+
+          <div class="reveal cyber-card" style="transition-delay: 500ms">
+            <div class="data-stream" style="animation-delay: 2.5s"></div>
+            <div class="mono text-[9px] text-indigo-500 mb-6 flex items-center gap-2">
+               <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> 0x06_TRANSPARENCY
+            </div>
+            <h4 class="text-white font-bold text-xl mb-4 italic tracking-tight">Live Feedback Loop</h4>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">
+              24/7 access to the dev environment. You see what we build, as we build it. Total alignment, zero surprises.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="reveal mt-20 flex flex-col md:flex-row items-center justify-between gap-8 p-8 glass rounded-2xl border-indigo-500/20">
+          <div class="flex items-center gap-4">
+            <div class="h-12 w-12 rounded-lg bg-indigo-500/10 flex items-center justify-center border border-indigo-500/30">
+              <span class="text-indigo-500 font-bold">AZ</span>
+            </div>
+            <div>
+              <div class="text-[10px] mono text-slate-500 tracking-widest">CURRENT_MODE</div>
+              <div class="text-white font-bold text-sm flex items-center gap-2">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> HIGH_VELOCITY_DEVELOPMENT
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 items-center">
+            <div class="h-1 w-32 bg-white/5 rounded-full overflow-hidden self-center">
+              <div class="h-full bg-indigo-500 w-2/3 animate-[pulse_2s_infinite]"></div>
+            </div>
+            <button class="px-6 py-2 bg-indigo-600 text-white text-[10px] mono font-bold uppercase tracking-widest hover:bg-indigo-500 transition-all rounded">
+              Start Project Build
+            </button>
+            <a href="#" class="mono text-[10px] text-slate-400 hover:text-white">View Architecture Process</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remaining sections unchanged except CTA text replacements -->
+
+    <section class="w-full py-40 px-8 cta-sector overflow-hidden relative">
+      <div class="circuit-line line-h top-20 left-0 animate-[pulse_3s_infinite]"></div>
+      <div class="circuit-line line-v bottom-0 right-20 animate-[pulse_4s_infinite]"></div>
+      
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="reveal">
+          <h2 class="mono text-indigo-500 text-[11px] tracking-[0.8em] mb-6 uppercase animate-pulse">
+            // TERMINAL_READY
+          </h2>
+          <h3 class="text-5xl md:text-7xl font-black text-white mb-8 tracking-tighter">
+            Start Your Project <br>With <span class="text-indigo-500">ARIZE</span>
+          </h3>
+          <p class="text-slate-400 text-lg max-w-xl mx-auto mb-12">
+            Ready to transition from unstructured development to an engineered system? Let's build something that scales.
+          </p>
+          
+          <div class="flex flex-col items-center">
+            <a href="contact.html" class="cta-button group">
+              Start Project Build
+              <span class="ml-2 inline-block transition-transform group-hover:translate-x-2">→</span>
+            </a>
+            <a href="#" class="mono text-[10px] text-slate-400 mt-4 hover:text-white">View Architecture Process</a>
+            
+            <div class="response-tag">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Average Response Time: < 24 Hours
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-10 w-full left-0 px-8 flex justify-between items-end opacity-20 pointer-events-none">
+        <div class="mono text-[9px] text-white space-y-1">
+          <div>ARIZE_ENGINEERING_LAB_SYSTEM_v4.0</div>
+          <div>ESTABLISHED_2026_UNIT_01</div>
+        </div>
+        <div class="mono text-[9px] text-white text-right">
+          <div>LOC: 12.9716 N, 77.5946 E</div>
+          <div>STATUS: ACTIVE_LISTENING</div>
+        </div>
+      </div>
+    </section>
+
+<section class="w-full py-32 px-8 relative overflow-hidden bg-slate-950">
+  <div class="absolute top-10 left-10 mono text-[7px] text-indigo-500/40 space-y-2 hidden xl:block">
+    <div class="flex items-center gap-2"><span class="w-1 h-1 bg-indigo-500 animate-ping"></span> UPLINK_ACTIVE</div>
+    <div>COORD: 12.9716° N / 77.5946° E</div>
+    <div>STATUS: READY_FOR_INPUT</div>
+  </div>
+
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal mb-20 text-center">
+      <h2 class="mono text-indigo-500 text-[10px] tracking-[0.8em] mb-4 uppercase text-glow">
+        // PROJECT_CONFIGURATOR_V4
+      </h2>
+      <h3 class="text-6xl font-black text-white tracking-tighter mb-4">
+        Initiate <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-indigo-600">Sync.</span>
+      </h3>
+      <p class="text-slate-500 mono text-[11px] uppercase tracking-widest">Connect your vision to our engineering unit.</p>
+    </div>
+
+    <div class="relative group">
+      <div class="scope-corner scope-tl"></div>
+      <div class="scope-corner scope-tr"></div>
+      <div class="scope-corner scope-bl"></div>
+      <div class="scope-corner scope-br"></div>
+
+      <form class="glass-card p-8 md:p-16 border-white/5 relative overflow-hidden bg-slate-900/20">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent animate-[scan_4s_linear_infinite]"></div>
+
+        <div class="grid md:grid-cols-2 gap-12 relative z-10">
+          <div class="space-y-8">
+            <div class="group relative">
+              <label class="form-label">Client_Identity</label>
+              <input type="text" class="input-field" placeholder="ENTITY_NAME_OR_IDENTIFIER">
+            </div>
+            <div class="group relative">
+              <label class="form-label">Digital_Uplink</label>
+              <input type="email" class="input-field" placeholder="SECURE_EMAIL_ADDRESS">
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div class="group relative">
+              <label class="form-label">System_Architecture</label>
+              <select class="input-field cursor-pointer">
+                <option value="" disabled selected>SELECT_SYSTEM_TYPE</option>
+                <option>Web Infrastructure</option>
+                <option>AI Automation Engine</option>
+                <option>Mobile System Design</option>
+                <option>Custom Protocol Lab</option>
+              </select>
+            </div>
+            <div class="group relative">
+              <label class="form-label">Resource_Scale</label>
+              <select class="input-field cursor-pointer">
+                <option value="" disabled selected>ALLOCATION_TIER</option>
+                <option>Tier_01: Prototype (Startup)</option>
+                <option>Tier_02: Growth (Scale)</option>
+                <option>Tier_03: Enterprise (Infrastructure)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 group relative">
+            <label class="form-label">Operational_Brief</label>
+            <textarea class="input-field h-44 resize-none" placeholder="DESCRIBE_THE_TECHNICAL_CHALLENGE_AND_OBJECTIVES..."></textarea>
+          </div>
+
+          <div class="md:col-span-2 pt-4">
+            <button type="submit" class="w-full py-6 bg-indigo-600 text-white mono font-black text-xs uppercase tracking-[0.5em] rounded-xl hover:bg-white hover:text-indigo-600 transition-all duration-500 shadow-[0_20px_50px_rgba(99,102,241,0.2)] flex items-center justify-center gap-4">
+              <span>Start Project Build</span>
+              <span class="w-8 h-[1px] bg-current opacity-30"></span>
+              <span>// 001</span>
+            </button>
+            <div class="mt-4 text-center">
+              <a href="#" class="mono text-[10px] text-slate-400 hover:text-white">View Architecture Process</a>
+            </div>
+            <div class="mt-6 flex justify-between mono text-[8px] text-slate-600 uppercase tracking-widest">
+              <span>Secure_Uplink_Encrypted</span>
+              <span>Response_Target: < 24H</span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<footer class="w-full pt-32 pb-12 px-8 relative border-t border-white/5 bg-[#010411]">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-16 mb-24">
+      <div class="space-y-6">
+        <div class="text-3xl font-black text-white tracking-tighter">ARIZE<span class="text-indigo-500">.</span></div>
+        <p class="text-slate-500 text-sm leading-relaxed">
+          The Engineering Lab for founders who prioritize system integrity over temporary fixes.
+        </p>
+        <div class="flex gap-4">
+          <div class="h-8 w-8 rounded-lg border border-white/10 flex items-center justify-center hover:border-indigo-500 transition-colors cursor-pointer">
+            <span class="mono text-[10px] text-white">PS</span>
+          </div>
+          <div class="h-8 w-8 rounded-lg border border-white/10 flex items-center justify-center hover:border-indigo-500 transition-colors cursor-pointer">
+            <span class="mono text-[10px] text-white">SP</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="mono text-[10px] text-indigo-400 mb-8 tracking-[0.3em] uppercase">Architecture</h4>
+        <ul class="space-y-4">
+          <li><a href="#" class="footer-link">Frontend Systems</a></li>
+          <li><a href="#" class="footer-link">Backend Engines</a></li>
+          <li><a href="#" class="footer-link">AI Integration</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="mono text-[10px] text-indigo-400 mb-8 tracking-[0.3em] uppercase">Protocol</h4>
+        <ul class="space-y-4">
+          <li><a href="#" class="footer-link">Trust Policy</a></li>
+          <li><a href="#" class="footer-link">Payment Terms</a></li>
+          <li><a href="#" class="footer-link">Lab Access</a></li>
+        </ul>
+      </div>
+
+      <div class="bg-white/[0.02] p-6 rounded-2xl border border-white/5">
+        <h4 class="mono text-[10px] text-slate-500 mb-4 tracking-[0.2em] uppercase">Lab_Local_Time</h4>
+        <div class="text-2xl font-bold text-white mono mb-2" id="footer-time">11:18</div>
+        <div class="text-[9px] text-emerald-500 mono tracking-widest">STATUS: ACTIVE</div>
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6">
+      <div class="mono text-[10px] text-slate-600">
+        © 2026 ARIZE_LABS_UNIT. ALL_SYSTEMS_GO.
+      </div>
+      <div class="flex gap-8">
+        <span class="mono text-[9px] text-slate-700 uppercase">Version 4.0.2</span>
+        <span class="mono text-[9px] text-slate-700 uppercase">Built for Scale</span>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script>
+      const photo = document.getElementById("founder-photo");
+      const orbitContainer = document.getElementById("kinetic-container");
+      const badge = document.getElementById("verified-badge");
+      const hive = document.getElementById("tech-hive");
+      const nodes = document.querySelectorAll(".tech-node");
+      const cards = document.querySelectorAll(".tech-card");
+
+      photo.addEventListener("mouseenter", () => {
+        hive.classList.add("global-active");
+        badge.classList.add("active");
+        badge.innerText = "FOUNDER_OF_ARIZE";
+        cards.forEach((card) => card.classList.add("is-active"));
+      });
+
+      photo.addEventListener("mouseleave", () => {
+        hive.classList.remove("global-active");
+        badge.classList.remove("active");
+        badge.innerText = "CEO_OF_ARIZE";
+        cards.forEach((card) => card.classList.remove("is-active"));
+      });
+
+      nodes.forEach((node) => {
+        node.addEventListener("mouseenter", () => {
+          const tech = node.getAttribute("data-tech");
+          cards.forEach((card) => {
+            if (card.getAttribute("data-tech") === tech)
+              card.classList.add("is-active");
+          });
+        });
+        node.addEventListener("mouseleave", () => {
+          cards.forEach((card) => card.classList.remove("is-active"));
+        });
+      });
+
+      orbitContainer.addEventListener("mousemove", (e) => {
+        const rect = orbitContainer.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left - rect.width / 2;
+        const mouseY = e.clientY - rect.top - rect.height / 2;
+        nodes.forEach((node, i) => {
+          const factor = (i + 1) * 0.03;
+          if (!node.matches(":hover")) {
+            node.style.transform = `translate(${mouseX * factor}px, ${mouseY * factor}px)`;
+          }
+        });
+      });
+
+      orbitContainer.addEventListener("mouseleave", () => {
+        nodes.forEach((node) => (node.style.transform = "translate(0,0)"));
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
+    </script>
+  </body>
+</html>
